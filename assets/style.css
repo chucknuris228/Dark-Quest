@@ -85,22 +85,6 @@ button,input{font:inherit;color:inherit}
 .sub{margin:16px 0 56px;color:#9b8f84;letter-spacing:.15em;text-transform:uppercase;font-size:13px}
 .dwrap{display:flex;justify-content:center;gap:clamp(20px,6vw,90px);perspective:1400px}
 .door{position:relative;width:min(300px,42vw);text-decoration:none;cursor:pointer}
-.door .inside,.door .leaf{aspect-ratio:3/5;border-radius:999px 999px 6px 6px;overflow:hidden}
-.door .inside{position:relative;background:#000;box-shadow:inset 0 0 60px #000}
-.door .inside img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.2) brightness(.55);transition:filter .8s}
-.door .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,rgba(255,30,40,.5),transparent 60%);mix-blend-mode:screen;opacity:0;transition:opacity .8s}
-.d2 .glow{background:radial-gradient(ellipse at 50% 30%,rgba(124,255,155,.45),transparent 60%)}
-.door .leaf{position:absolute;inset:0;transform-origin:left center;transition:transform 1.1s cubic-bezier(.6,.05,.25,1);background:repeating-linear-gradient(90deg,#2a1810 0 22%,#22130c 22% 23%,#2e1b12 23% 48%,#22130c 48% 49%,#2a1810 49% 74%,#22130c 74% 75%,#301c12 75%),#2a1810;box-shadow:inset 0 0 0 10px #1a0e08,inset 0 0 60px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.d2 .leaf{background:linear-gradient(#5d6a63,#3f4a44);box-shadow:inset 0 0 0 10px #2a312d,inset 0 0 80px rgba(0,0,0,.7)}
-.d2 .leaf:before{content:"";position:absolute;top:22%;left:30%;right:30%;height:16%;background:#0b100e;border:4px solid #2a312d;box-shadow:inset 0 0 20px rgba(124,255,155,.15)}
-.plate{font:600 14px Oswald;letter-spacing:.2em;padding:6px 14px;background:linear-gradient(#c9a35a,#8b6a2b);color:#2a1a08;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.6);margin-top:30%}
-.d2 .plate{background:#d7d7cf;color:#222;font-family:Mono;margin-top:58%}
-.knob{position:absolute;right:14%;top:56%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d58b,#7a5a1e);box-shadow:0 2px 4px #000}
-.num{position:absolute;bottom:12%;font:700 34px Cormorant;color:rgba(0,0,0,.45)}
-.d2 .num{font-size:20px;font-family:serif;color:rgba(0,0,0,.4)}
-.door:hover .leaf,.door.open .leaf{transform:rotateY(-78deg)}
-.door:hover .inside img,.door.open .inside img{filter:grayscale(0) contrast(1.15) brightness(.95)}
-.door:hover .glow,.door.open .glow{opacity:1}
 .dl{margin-top:22px}
 .dl h3{font:700 clamp(22px,2.6vw,30px) Cormorant;text-transform:uppercase;letter-spacing:.03em}
 .dl p{color:#9b8f84;font-size:14px;letter-spacing:.1em}
@@ -161,9 +145,6 @@ button,input{font:inherit;color:inherit}
 .facts.green b{color:var(--toxic);text-shadow:0 0 14px rgba(124,255,155,.4)}
 .facts.green span{color:#88a597}
 .ward{display:flex;align-items:center;gap:24px;margin:10px 0 44px}
-.wdoor{width:110px;height:170px;background:linear-gradient(#55625b,#36403a);border:0;border-radius:4px;cursor:pointer;position:relative;box-shadow:inset 0 0 0 6px #262d29,0 0 40px rgba(124,255,155,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .2s}
-.wdoor span{font:400 20px Mono;background:#d7d7cf;color:#222;padding:2px 10px}
-.wdoor em{font:400 11px Mono;color:#ff5a5a;letter-spacing:.15em;font-style:normal;text-transform:uppercase}
 .wdoor:hover{transform:translateX(2px) rotate(.5deg)}
 .wdoor.shake{animation:shake .3s 3}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -242,3 +223,40 @@ button,input{font:inherit;color:inherit}
 .vhs{padding:8px 12px;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15));border-left:2px solid rgba(124,255,155,.5)}
 @media(max-width:760px){.r1-t b{font-size:9.6vw}.r1-t{padding-right:62px}}
 @media(max-width:760px){.vhs{top:74px}}
+
+/* doors v2 */
+.dbox{position:relative;aspect-ratio:3/5}
+.portal{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.hole{position:absolute;perspective:1100px;background:#000;box-shadow:inset 0 30px 40px #000}
+.d1 .hole{left:22%;right:22%;top:26.8%;bottom:3.2%}
+.d2 .dbox{background:linear-gradient(#26292a,#151718);box-shadow:inset 0 0 0 1px #3a3f40,0 30px 50px rgba(0,0,0,.6);padding:0}
+.d2 .hole{inset:5% 6% 0 6%;box-shadow:0 0 0 4px #4b5253,inset 0 0 40px #000}
+.inside{position:absolute;inset:0;overflow:hidden}
+.inside img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.2) brightness(.5);transform:scale(1.15);transition:filter .9s,transform 1.4s}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,rgba(255,30,40,.55),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .9s}
+.d2 .glow{background:radial-gradient(ellipse at 50% 35%,rgba(124,255,155,.45),transparent 65%)}
+.leaf{position:absolute;inset:0;transition:transform 1.15s cubic-bezier(.6,.05,.25,1);transform-style:preserve-3d;box-shadow:0 0 30px rgba(0,0,0,.7)}
+.leaf svg{display:block;width:100%;height:100%}
+.d1 .leaf{transform-origin:right center}
+.d2 .leaf{transform-origin:left center}
+.d1 .plate{position:absolute;left:50%;top:55.5%;transform:translateX(-50%);font:600 clamp(8px,1vw,11px) Oswald;letter-spacing:.2em;padding:3px 8px;white-space:nowrap;background:linear-gradient(#c9a35a,#7f5f22);color:#2a1a08;box-shadow:0 2px 4px rgba(0,0,0,.7)}
+.d1:hover .leaf,.d1.open .leaf{transform:rotateY(80deg)}
+.d2:hover .leaf,.d2.open .leaf{transform:rotateY(-80deg)}
+.door:hover .inside img,.door.open .inside img{filter:grayscale(0) contrast(1.15) brightness(.95);transform:scale(1)}
+.door:hover .glow,.door.open .glow{opacity:1}
+.d2 .win{animation:winflick 5s infinite}
+@keyframes winflick{0%,86%,100%{opacity:1}88%{opacity:.25}90%{opacity:.9}92%{opacity:.1}94%{opacity:1}}
+.d1 .dl,.d2 .dl{margin-top:18px}
+/* ward 402 steel door */
+.wdoor{width:150px;height:230px;padding:0;border:0;background:none;cursor:pointer;flex:none;filter:drop-shadow(0 0 30px rgba(124,255,155,.12)) drop-shadow(0 18px 24px rgba(0,0,0,.8));transition:transform .2s}
+.wdoor svg{display:block;width:100%;height:100%}
+.wdoor .peep{opacity:0;transition:opacity 1.2s}
+.ward.seen .wdoor .peep{opacity:1}
+.wdoor .lid{animation:blink 4.5s infinite}
+@keyframes blink{0%,91%,100%{transform:none}94%{transform:translateY(12px)}97%{transform:none}}
+.wdoor .pup{transition:transform .25s}
+.wdoor.wide .peep ellipse{ry:5.2}.wdoor.wide .peep path{opacity:0}
+.wdoor.wide .pup circle:nth-child(-n+2){r:1.8}
+.wdoor .wtxt{animation:wt 2.2s steps(2) infinite}
+@keyframes wt{50%{opacity:.35}}
+@media(max-width:760px){.wdoor{width:120px;height:184px}}

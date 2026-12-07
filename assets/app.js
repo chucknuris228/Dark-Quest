@@ -69,10 +69,14 @@ addEventListener("scroll",elev,{passive:true});
 var t0=Date.now();setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s/60)%60).padStart(2,"0"),ss=String(s%60).padStart(2,"0");$("tc").textContent=h+":"+m+":"+ss},1000);
 
 /* ---------- ward 402 ---------- */
+(function(){var g=document.getElementById("rv"),s="";for(var y=12;y<228;y+=18){s+='<circle cx="8" cy="'+y+'" r="2.2"/><circle cx="142" cy="'+y+'" r="2.2"/>'}for(var x=26;x<130;x+=18){s+='<circle cx="'+x+'" cy="8" r="2.2"/><circle cx="'+x+'" cy="222" r="2.2"/>'}g.innerHTML=s})();
+var ward=document.querySelector(".ward"),pup=document.querySelector(".wdoor .pup");
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setTimeout(function(){ward.classList.add("seen")},1400)})},{threshold:.6}).observe(ward);
+addEventListener("pointermove",function(e){var r=$("w402").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var cx=r.left+r.width/2,cy=r.top+r.height*.35,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;pup.style.transform="translate("+(dx/d*3.6).toFixed(2)+"px,"+(dy/d*1.4).toFixed(2)+"px)"},{passive:true});
 var tries=0;
-$("w402").onclick=function(){tries++;var p=$("wardP"),w=$("w402");
- if(tries==1){w.classList.add("shake");setTimeout(function(){w.classList.remove("shake")},900);p.textContent=L=="kz"?"Біз ескерттік. Тағы басасың ба?":"Мы предупреждали. Нажмёшь ещё раз?"}
- else{var j=$("jump");j.classList.add("on");sfxScare();if(navigator.vibrate)navigator.vibrate([80,40,120]);setTimeout(function(){j.classList.remove("on")},650);p.textContent=L=="kz"?"Мұндай сәттер Gonjiam-да әр бұрышта. Тірі шығып көр.":"В Gonjiam такое — за каждым углом. Попробуй выбраться живым.";tries=0}};
+$("w402").onclick=function(){tries++;var p=$("wardP"),w=$("w402");ward.classList.add("seen");
+ if(tries==1){w.classList.add("shake","wide");setTimeout(function(){w.classList.remove("shake")},900);if(soundOn&&A){sfxCreak()}p.textContent=L=="kz"?"Ол сені көрді. Тағы басасың ба?":"Она тебя увидела. Нажмёшь ещё раз?"}
+ else{var j=$("jump");j.classList.add("on");sfxScare();if(navigator.vibrate)navigator.vibrate([80,40,120]);setTimeout(function(){j.classList.remove("on");w.classList.remove("wide")},650);p.textContent=L=="kz"?"Мұндай сәттер Gonjiam-да әр бұрышта. Тірі шығып көр.":"В Gonjiam такое — за каждым углом. Попробуй выбраться живым.";tries=0}};
 
 /* ---------- booking ---------- */
 var quest="3 этаж: Пробуждение",n=4;
