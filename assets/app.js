@@ -41,10 +41,13 @@ function sfxCreak(){if(!soundOn)return;var t=A.currentTime,s=A.createBufferSourc
 function sfxScare(){if(!A){initAudio();A.resume()}var on=soundOn;if(!on){M.gain.value=.7}var t=A.currentTime;[233,247,311,370,466].forEach(function(fq){var o=A.createOscillator(),g=A.createGain();o.type="sawtooth";o.frequency.setValueAtTime(fq,t);o.frequency.linearRampToValueAtTime(fq*.85,t+.7);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);g.connect(M);o.start(t);o.stop(t+.85)});var s=A.createBufferSource(),b=A.createBuffer(1,A.sampleRate*.6,A.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);s.buffer=b;var g2=A.createGain();g2.gain.value=.5;s.connect(g2);g2.connect(M);s.start(t);if(!on)setTimeout(function(){M.gain.setTargetAtTime(0,A.currentTime,.2)},900)}
 
 /* ---------- gate ---------- */
-document.body.classList.add("locked");
-function enter(s){$("gate").classList.add("gone");document.body.classList.remove("locked");setSound(s)}
-$("enterSound").onclick=function(){enter(true)};$("enterQuiet").onclick=function(){enter(false)};
-$("snd").onclick=function(){setSound(!soundOn)};
+/* no gate: sound starts on the first tap/click/key anywhere */
+var userMuted=false;
+function firstTouch(e){if(e.target.closest&&e.target.closest("#snd"))return;off();if(!userMuted&&!soundOn)setSound(true)}
+function off(){["pointerdown","keydown","touchend"].forEach(function(t){removeEventListener(t,firstTouch,true)});$("sndhint").classList.add("gone")}
+["pointerdown","keydown","touchend"].forEach(function(t){addEventListener(t,firstTouch,true)});
+$("sndhint").onclick=function(){setSound(true);off()};
+$("snd").onclick=function(){userMuted=soundOn;setSound(!soundOn);off()};
 
 /* ---------- scenes by scroll ---------- */
 var secs=[["top","hero"],["doors","doors"],["floor3","floor3"],["gonjiam","gonjiam"],["book","book"],["eyes","eyes"]];
